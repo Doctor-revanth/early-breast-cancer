@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Early Breast Cancer — Treatment Quick App</title>
+  <style>
+    :root {
+      --pink-primary: #FF69B4;
+      --pink-light: #FFB6C1;
+      --pink-lighter: #FFC0CB;
+      --pink-lightest: #FFE4E1;
+      --pink-dark: #C71585;
+      --white: #FFFFFF;
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+      --shadow-lg: 0 8px 20px rgba(0,0,0,0.15);
+      --transition: all 0.3s ease;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, var(--pink-lightest), var(--pink-lighter));
+      color: #2C3E50;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+      color: var(--white);
+      padding: 40px 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    h1 { font-size: 2rem; margin-bottom: 8px; }
+    .small { font-size: 1rem; opacity: 0.9; }
+
+    .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+      padding: 20px;
+      transition: var(--transition);
+    }
+
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+    .accordion-item {
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--pink-light);
+    }
+
+    .acc-head {
+      background: linear-gradient(135deg, var(--pink-lightest), var(--pink-lighter));
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .acc-head:hover {
+      background: linear-gradient(135deg, var(--pink-lighter), var(--pink-light));
+      transform: scale(1.02);
+    }
+
+    .acc-head h3 { margin: 0; color: var(--pink-dark); font-size: 1.1rem; }
+    .acc-icon { font-size: 1.4rem; color: var(--pink-dark); transition: transform 0.3s ease; }
+    .open .acc-icon { transform: rotate(180deg); }
+
+    .acc-body {
+      display: none;
+      background: var(--white);
+      border-top: 1px solid var(--pink-light);
+      padding: 16px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .open .acc-body { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      color: #555;
+      font-size: 0.9rem;
+      margin: 30px 0;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--pink-dark);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .contact-link:hover {
+      color: var(--pink-primary);
+      transform: scale(1.05);
+    }
+
+    .linkedin-icon {
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Early Breast Cancer — Treatment Quick App</h1>
+    <div class="small">Interactive summary of surgery, radiotherapy, and medical management</div>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <p>This interactive app outlines the management of early breast cancer, including EBCTCG and EORTC evidence, surgical, radiotherapy, and medical management guidelines — organized in collapsible sections below.</p>
+    </div>
+
+    <div class="accordion-item">
+      <div class="acc-head"><h3>🩺 Surgery</h3><div class="acc-icon">▼</div></div>
+      <div class="acc-body">
+        <ul>
+          <li>Breast-conserving surgery (BCS) + whole-breast irradiation (WBI) is equivalent to mastectomy for survival.</li>
+          <li>Sentinel lymph node biopsy (SLNB) is preferred for axillary staging in suitable patients.</li>
+          <li>Axillary radiotherapy may replace axillary dissection in positive SLN cases (EORTC AMAROS).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="acc-head"><h3>🌟 Radiotherapy</h3><div class="acc-icon">▼</div></div>
+      <div class="acc-body">
+        <ul>
+          <li>Adjuvant RT after BCS reduces recurrence and mortality (EBCTCG).</li>
+          <li>Hypofractionation (40 Gy/15 fractions) and 1-week schedules (FAST-Forward) endorsed for most patients.</li>
+          <li>PMRT indicated for ≥4 nodes or chest wall involvement.</li>
+          <li>APBI for carefully selected low-risk cases.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="acc-head"><h3>💊 Medical Management</h3><div class="acc-icon">▼</div></div>
+      <div class="acc-body">
+        <ul>
+          <li>Endocrine therapy for HR+ disease; ovarian suppression in premenopausal patients as needed.</li>
+          <li>HER2+ disease: adjuvant trastuzumab ± pertuzumab, T-DM1 for residual disease post-neoadjuvant.</li>
+          <li>Adjuvant olaparib for germline BRCA1/2 high-risk disease; CDK4/6 inhibitors in select cases.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="acc-head"><h3>📊 EBCTCG & EORTC Evidence</h3><div class="acc-icon">▼</div></div>
+      <div class="acc-body">
+        <ul>
+          <li><strong>EBCTCG:</strong> Adjuvant RT after BCS halves 10-year recurrence, improves 15-year survival.</li>
+          <li><strong>EORTC:</strong> Boost vs No-Boost and AMAROS trials inform RT and axillary management decisions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="acc-head"><h3>🧩 Practical Notes</h3><div class="acc-icon">▼</div></div>
+      <div class="acc-body">
+        <ul>
+          <li>Multidisciplinary team discussion essential for complex cases.</li>
+          <li>Cardiac monitoring required for anthracycline/HER2-targeted therapy.</li>
+          <li>Sequence systemic and radiation therapy per response and agent type.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Developed as an educational reference using EBCTCG & EORTC data. Consult full guidelines for clinical decisions.</p>
+    <p><strong>FOR FURTHER DETAILS CONTACT:</strong></p>
+    <a href="https://www.linkedin.com/in/dr-revanth-m-khandke-17342b104" target="_blank" class="contact-link">
+      <svg class="linkedin-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+      </svg>
+      Dr Revanth M Khandke
+    </a>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.accordion-item').forEach(item => {
+      const head = item.querySelector('.acc-head');
+      const icon = item.querySelector('.acc-icon');
+      head.addEventListener('click', () => {
+        item.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>
